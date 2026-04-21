@@ -8,39 +8,38 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
-# In-memory database
 students = {}
 next_id = 1
 
-# GET all students
+@app.route('/')
+def home():
+    return "API Running"
+
 @app.route('/students', methods=['GET'])
 def get_students():
     return jsonify(list(students.values()))
 
-# ADD student
 @app.route('/students', methods=['POST'])
 def add_student():
     global next_id
     data = request.get_json()
 
     student = {
-        'id': next_id,
-        'name': data['name'],
-        'roll': data['roll']
+        "id": next_id,
+        "name": data["name"],
+        "roll": data["roll"]
     }
 
     students[next_id] = student
     next_id += 1
 
-    return jsonify(student), 201
+    return jsonify(student)
 
-# DELETE student
-@app.route('/students/<int:sid>', methods=['DELETE'])
-def delete_student(sid):
-    students.pop(sid, None)
-    return jsonify({'msg': 'Deleted'})
+@app.route('/students/<int:id>', methods=['DELETE'])
+def delete_student(id):
+    students.pop(id, None)
+    return jsonify({"msg": "Deleted"})
 
-# Run app
 if __name__ == '__main__':
     app.run(debug=True)
 📦 Step 3 – Install Flask
